@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>22Bet Support Inbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <img src="images/22bet.png" alt="22Bet Logo" class="app-logo">
+    </header>
+    <main class="app-main">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <h1>Support Inbox</h1>
+          <p class="sidebar__subheading">Live connections - 24/7</p>
+        </div>
+        <div class="sidebar__search">
+          <input type="search" placeholder="Search customers or tickets" />
+        </div>
+        <div class="sidebar__filters">
+          <button class="chip chip--active" data-filter="all">All</button>
+          <button class="chip" data-filter="open">Open</button>
+          <button class="chip" data-filter="pending">Pending</button>
+          <button class="chip" data-filter="resolved">Resolved</button>
+        </div>
+        <div class="sidebar__list" id="conversation-list"></div>
+      </aside>
+      <section class="chat-panel">
+        <div class="chat-panel__header">
+          <div>
+            <h2 id="chat-customer-name">Customer Name</h2>
+            <span class="chat-panel__status">
+              <span class="status-dot"></span>
+              Customer Online
+            </span>
+          </div>
+          <div class="chat-panel__actions">
+            <button class="action-button" id="assign-button">Assign Agent</button>
+            <button class="action-button action-button--primary" id="resolve-button">Mark Resolved</button>
+            <button class="action-button action-button--danger" id="delete-button">Delete Conversation</button>
+          </div>
+        </div>
+        <div class="chat-panel__timeline" id="chat-timeline"></div>
+        <form class="chat-panel__composer" id="chat-form">
+          <div class="composer__toolbar">
+            <select id="canned-response">
+              <option value="">Insert canned response...</option>
+              <option value="Hello! Thanks for reaching out. How can I assist you today?">Welcome greeting</option>
+              <option value="I'm checking that for you right away and will update you within a minute.">Let me check</option>
+              <option value="Thanks for your patience. Could you please confirm the account ID?">Ask for account ID</option>
+            </select>
+            <label class="toolbar-button toolbar-button--file" title="Max 5 MB per file" style="display: none;">
+              <input type="file" id="agent-file-input" multiple disabled>
+              Attach files
+            </label>
+            <button type="button" class="toolbar-button" id="schedule-followup">Schedule follow-up</button>
+          </div>
+          <div class="composer__attachments" id="agent-attachment-preview" hidden></div>
+          <div class="composer__input">
+            <textarea id="message-input" rows="1" placeholder="Type your message..." autocomplete="off"></textarea>
+            <button type="submit" class="send-button">Send</button>
+          </div>
+        </form>
+      </section>
+      <aside class="details-panel">
+        <div class="details-card">
+          <h3>Customer snapshot</h3>
+          <dl class="details-list">
+            <div>
+              <dt>Email</dt>
+              <dd id="customer-email">-</dd>
+            </div>
+            <div>
+              <dt>Conversation ID</dt>
+              <dd id="customer-member-id">-</dd>
+            </div>
+            <div>
+              <dt>VIP Tier</dt>
+              <dd id="customer-tier">-</dd>
+            </div>
+            <div>
+              <dt>Lifetime Value</dt>
+              <dd id="customer-ltv">-</dd>
+            </div>
+            <div>
+              <dt>Preferred Language</dt>
+              <dd id="customer-language">-</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="details-card">
+          <h3>Last actions</h3>
+          <ul class="activity-list" id="activity-list"></ul>
+        </div>
+        <div class="details-card">
+          <h3>Quick notes</h3>
+          <textarea id="agent-notes" placeholder="Add a note for the next agent..."></textarea>
+          <button class="action-button action-button--primary" id="save-note">Save Note</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <div class="modal" id="followup-modal" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content" role="dialog" aria-modal="true" aria-labelledby="followup-modal-title">
+      <header class="modal__header">
+        <h2 id="followup-modal-title">Schedule follow-up</h2>
+        <button class="modal__close" id="close-modal" aria-label="Close follow-up modal">&times;</button>
+      </header>
+      <form id="followup-form" class="modal__body">
+        <label>
+          Follow-up date
+          <input type="date" id="followup-date" required>
+        </label>
+        <label>
+          Local time
+          <input type="time" id="followup-time" required>
+        </label>
+        <label>
+          Reminder note
+          <textarea id="followup-note" placeholder="Example: Call back to confirm withdrawal status" required></textarea>
+        </label>
+        <footer class="modal__footer">
+          <button type="button" class="action-button" id="cancel-followup">Cancel</button>
+          <button type="submit" class="action-button action-button--primary">Set Reminder</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+  <script>
+    window.FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBuQJi0h4qGivNWJd84wxVYeImVp8u72_o",
+      authDomain: "bet-support-chat.firebaseapp.com",
+      projectId: "bet-support-chat",
+      storageBucket: "bet-support-chat.firebasestorage.app",
+      messagingSenderId: "765654305423",
+      appId: "1:765654305423:web:0ad18a74404ac149d83efa"
+    };
+  </script>
+  <script type="module" src="agent.js"></script>
+</body>
+</html>
+
+
+
+
+
